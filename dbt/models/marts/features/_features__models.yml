@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: ml_features
+    description: Model input, history plus the forecast horizon, every demand feature lagged 7+ days.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [sales_date, branch_id, item_id]
+    columns:
+      - name: temp_max_c
+        description: Weather for the day. On forecast days this is the archive value, i.e. perfect foresight.
+        data_tests: [not_null]
+  - name: rpt_demand_drivers
+    description: Average daily units per family by driver bucket and the lift against the family average.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [item_family, driver, bucket]

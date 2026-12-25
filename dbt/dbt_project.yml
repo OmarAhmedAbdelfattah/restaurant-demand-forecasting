@@ -1,0 +1,55 @@
+name: fnb_analytics
+version: "1.0.0"
+config-version: 2
+
+flags:
+  send_anonymous_usage_stats: false
+profile: fnb_analytics
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # orders placed before this hour belong to the previous business day (late Ramadan nights)
+  business_day_cutoff_hour: 4
+  # a unit price above this multiple of the item's median price is a data entry error
+  price_anomaly_factor: 3
+  # days ahead the forecast covers; also how far ahead the calendar features are built
+  forecast_horizon_days: 7
+  pipeline_run_id: "{{ env_var('PIPELINE_RUN_ID', 'manual') }}"
+
+on-run-start:
+  - "{{ create_audit_tables() }}"
+on-run-end:
+  - "{{ log_run_results(results) }}"
+
+seeds:
+  fnb_analytics:
+    +schema: reference
+
+models:
+  fnb_analytics:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +materialized: table
+      core:
+        +schema: core
+      features:
+        +schema: features
+      quality:
+        +schema: quality
+    forecast:
+      +schema: forecast
+      +materialized: table
+    observability:
+      +schema: observability
+      +materialized: view

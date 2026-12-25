@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: stg_holidays__eg
+    columns:
+      - name: holiday_date
+        data_tests: [unique, not_null]

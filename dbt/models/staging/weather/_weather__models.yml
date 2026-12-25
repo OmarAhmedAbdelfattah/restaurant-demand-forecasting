@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_weather__daily
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [city, weather_date]
+    columns:
+      - name: temp_max_c
+        data_tests:
+          - not_null
+          - expression_is_true:
+              expression: "temp_max_c between 0 and 50"

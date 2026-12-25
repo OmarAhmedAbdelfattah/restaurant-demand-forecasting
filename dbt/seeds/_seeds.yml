@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: ramadan_periods
+    description: >
+      Ramadan and Eid al-Fitr as observed in Egypt. Not in the Nager.Date holiday API (which also omits
+      Eid al-Fitr for 2025), so kept as reference data.
+    columns:
+      - name: period_type
+        data_tests:
+          - accepted_values:
+              values: [ramadan, eid_al_fitr]
+  - name: source_freshness_slas
+    columns:
+      - name: source_name
+        data_tests: [unique, not_null]

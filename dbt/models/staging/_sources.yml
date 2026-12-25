@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Landing tables. POS orders and API responses are stored whole as jsonb.
+    loaded_at_field: _loaded_at::timestamptz
+    tables:
+      - name: pos_orders
+        description: One POS order per row (nested branch, items, modifiers, payment). Re-sent orders occur.
+      - name: weather_daily
+        description: One Open-Meteo archive response per city and month (parallel daily arrays).
+      - name: public_holidays
+        description: One Nager.Date response per year (Egyptian public holidays).
+      - name: ingestion_log
+      - name: schema_registry
+
+  - name: ml
+    schema: ml
+    description: Written by forecasting/train.py.
+    tables:
+      - name: forecast_backtest
+        description: Held-out actuals with LightGBM and seasonal-naive forecasts for the latest run.
+      - name: forecast_future
+        description: Forecast for the next days after the latest business date.
+
+  - name: audit
+    schema: audit
+    tables:
+      - name: dbt_invocations
+      - name: dbt_node_results

@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: int_calendar__daily
+    description: City x day calendar with weather, holidays, Ramadan and Eid, through the forecast horizon.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [city, calendar_date]

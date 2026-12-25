@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_branches
+    columns:
+      - name: branch_id
+        data_tests: [unique, not_null]
+  - name: dim_items
+    columns:
+      - name: item_id
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: fct_order_lines
+    description: One row per order line, incremental on the POS file load time.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [order_id, line_number]
+    columns:
+      - name: branch_id
+        data_tests:
+          - relationships:
+              to: ref('dim_branches')
+              field: branch_id
+  - name: fct_sales_daily
+    description: Complete branch x item x day grid of units and revenue; `is_data_gap` marks missing exports.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [sales_date, branch_id, item_id]

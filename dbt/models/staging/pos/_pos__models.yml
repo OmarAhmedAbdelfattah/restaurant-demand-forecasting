@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_pos__orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              values: [dine_in, delivery]
+      - name: branch_id
+        data_tests: [not_null]
+  - name: stg_pos__order_items
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [order_id, line_number]
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              to: ref('stg_pos__orders')
+              field: order_id
+      - name: item_family
+        data_tests:
+          - accepted_values:
+              values: [grills, sandwiches, pizza, desserts, beverages, breakfast]
+      - name: qty
+        data_tests:
+          - expression_is_true:
+              expression: "qty > 0"

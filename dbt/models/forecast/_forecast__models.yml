@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: fct_forecast_backtest
+    description: Held-out 8 weeks with actual units and both forecasts, per branch, item and day.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [sales_date, branch_id, item_id]
+      - expression_is_true:
+          expression: "forecast_lgbm >= 0"
+  - name: fct_forecast_future
+    description: Forecast for the days after the latest business date.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [sales_date, branch_id, item_id]
+  - name: rpt_forecast_accuracy
+    description: WAPE and MAPE per branch, family and model over the backtest window.
+    data_tests:
+      - unique_combination_of_columns:
+          columns: [branch_id, family, model_name]
+    columns:
+      - name: model_name
+        data_tests:
+          - accepted_values:
+              values: [lightgbm, seasonal_naive]

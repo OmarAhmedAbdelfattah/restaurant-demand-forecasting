@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: dq_issues
+    columns:
+      - name: issue_type
+        data_tests:
+          - accepted_values:
+              values: [branch_outage, price_anomaly]
+  - name: dq_issue_summary
+    columns:
+      - name: issue_type
+        data_tests: [unique]

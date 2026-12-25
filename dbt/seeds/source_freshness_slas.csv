@@ -1,0 +1,4 @@
+source_name,raw_table,expected_frequency,warn_after_hours,error_after_hours,owner
+pos_orders,pos_orders,daily,26,48,restaurant-ops
+weather,weather_daily,monthly,800,1500,data-platform
+holidays,public_holidays,yearly,8760,17520,data-platform
